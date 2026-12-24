@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b0b45">
+<title>AI WINNER – Evolution Dragon Tiger</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--d:#e5343f;--t:#e2a900;--g:#17a34a;--gold:#ffc940;--pur:#6b4fd8;--mut:#b9a9e0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0a0420}
+body{font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#fff;background:linear-gradient(#321470,#14073a 320px,#0a0420 900px);min-height:100vh;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:auto;padding:12px 10px 40px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:active{filter:brightness(1.3)}
+button:disabled{opacity:.4}
+header{display:flex;align-items:center;gap:10px}
+header button{width:42px;height:42px;border:2px solid var(--gold);border-radius:12px;background:#2a1466;color:var(--gold);font-size:20px}
+h1{font-size:clamp(17px,5vw,22px)}
+.sub{font-size:11px;color:var(--mut)}
+.line{height:6px;border-radius:6px;margin:10px 0;background:linear-gradient(90deg,var(--d),var(--t))}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tabs button{padding:11px 4px;border-radius:14px;background:#1a0b45;border:2px solid #22bdf5;font-weight:700}
+.tabs button+button{border-color:#f04fa8}
+.tabs button.on{background:#3b1d8f;box-shadow:0 0 12px #8b5cf6}
+.card{background:linear-gradient(#1f0f4f,#170a3c);border:2px solid var(--pur);border-radius:18px;padding:12px;margin-bottom:10px}
+h2{color:var(--gold);font-size:17px;margin-bottom:8px}
+h3{color:var(--gold);font-size:14px;margin:12px 0 6px}
+.pills{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.pill{display:flex;justify-content:space-between;align-items:center;border-radius:30px;padding:5px 10px 5px 5px;font-weight:800;font-size:18px}
+.pill span{font-size:11px;background:#0004;border-radius:20px;padding:3px 7px}
+.bd{background:var(--d)}.bt{background:var(--t)}.bg{background:var(--g)}
+.pct{display:flex;border-radius:30px;overflow:hidden;margin:6px 0 8px;font-weight:800;font-size:13px;background:#444}
+.pct div{padding:5px 0;text-align:center;white-space:nowrap;overflow:hidden}
+.board{background:#1a1a1d;border:2px solid #333;border-radius:14px;padding:4px;overflow-x:auto}
+.board svg{display:block}
+.note{font-size:12px;color:var(--mut);margin-top:7px;line-height:1.5}
+.wide{width:100%;padding:12px;border-radius:16px;border:2px solid var(--gold);background:#2b1d08;color:var(--gold);font-weight:800;margin-top:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-width:90px;padding:10px;border-radius:12px;border:1.5px solid var(--pur);background:#2a1466;font-weight:700;font-size:13px}
+.table{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:4px;margin-bottom:10px;height:190px}
+.table button{border:2px solid #ffffff55;border-radius:14px;font-weight:800;letter-spacing:1px}
+.table .big{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(16px,5vw,22px)}
+.table .big i{font-style:normal;font-size:54px}
+.table small{display:block;font-size:12px;opacity:.85}
+#inD{background:radial-gradient(#c3262b,#6d0d12)}
+#inT{background:radial-gradient(#c99a0c,#6b4d00)}
+.ties{display:grid;gap:4px;grid-template-rows:1fr 1fr}
+.ties button{background:radial-gradient(#149a55,#07502b);font-size:16px}
+.reason{border:2.5px solid #22d36b;background:#08231a;line-height:1.6;font-size:14px}
+.sig{display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;font-weight:900;border-radius:14px;padding:9px;margin-bottom:8px;background:#4b5563}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.stat{background:#0f0730;border:1px solid #45309a;border-left:4px solid #22bdf5;border-radius:10px;padding:7px 9px}
+.stat small{display:block;color:var(--mut);font-size:11px}
+.stat b{font-size:18px}
+.river{display:flex;flex-wrap:wrap;align-content:flex-start;gap:5px;min-height:70px;max-height:170px;overflow:auto;border:1px solid #45309a;border-radius:12px;padding:6px;background:#0f0730}
+.dot{width:28px;height:28px;border-radius:50%;border:2px dashed #fff8;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex:none}
+.c{background:#15803d}.w{background:#a5182d}.n{background:#6b7280}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;text-align:center}
+th,td{border:1px solid #45309a;padding:5px 3px}
+th{background:#2a1466;color:var(--gold)}
+details>summary{color:var(--gold);font-weight:800;cursor:pointer;font-size:16px}
+details[open]>summary{margin-bottom:8px}
+input,select,textarea{background:#0f0730;border:1.5px solid var(--pur);border-radius:10px;padding:9px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin:8px 0 3px}
+.bar{height:7px;background:#0f0730;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:#8b5cf6}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><button id="back" aria-label="শেষ ইনপুট মুছুন">←</button><div><h1>Evolution · Dragon Tiger</h1><div class="sub">AI WINNER · স্বাধীন অ্যানালাইজার (Evolution-এর সাথে যুক্ত নয়)</div></div></header>
+<div class="line"></div>
+<nav class="tabs"><button id="tabTrain">📊 প্রশিক্ষণ</button><button id="tabLive">📈 সিগন্যাল (লাইভ)</button></nav>
+
+<section class="card">
+<h2 id="histTitle"></h2>
+<div class="pills" id="pills"></div>
+<div class="pct" id="pct"></div>
+<div class="board" id="mainRoad"></div>
+<div class="note">কোণে ✓ = সিগন্যাল সঠিক · ✗ = ভুল · সবুজ দাগ = Tie</div>
+<div class="note" id="seq"></div>
+<button class="wide" id="undo">↩ ব্যাক (শেষটা মুছুন)</button>
+</section>
+
+<div class="table">
+<button id="inD" class="big"><i>🐉</i>DRAGON<small>1:1</small></button>
+<div class="ties"><button id="inX"><small>11:1</small>TIE</button><button id="inS">SUITED TIE<small>50:1</small></button></div>
+<button id="inT" class="big"><i>🐅</i>TIGER<small>1:1</small></button>
+</div>
+
+<section class="card reason" id="reason"></section>
+
+<section class="card">
+<h2>সিগন্যাল হিস্টোরি (নদী)</h2>
+<div id="riverHead" class="note"></div>
+<div class="river" id="river"></div>
+<div class="note">বাঁ থেকে ডানে: পুরোনো → নতুন। বৃত্তে চাপলে বিস্তারিত।</div>
+<div class="note" id="sigInfo"></div>
+<h3>Accuracy Dashboard</h3><div class="stats" id="acc"></div>
+<h3>শেষ ১০টি সিগন্যাল</h3><div class="row" id="last10"></div>
+<div class="scroll"><h3>সিগন্যাল তালিকা (সর্বশেষ ৫০)</h3><table id="sigTable"></table></div>
+</section>
+
+<section class="card">
+<h2>ব্যালেন্স ও স্টেক (ঐচ্ছিক)</h2>
+<div class="stats" id="bal"></div>
+<label>Stake Amount (নিজে লিখুন)</label><input id="stake" type="number" min="0" inputmode="decimal">
+<label>পরের রাউন্ডে আমার বাজি (ঐচ্ছিক)</label>
+<select id="betOn"><option value="">বাজি নেই</option><option value="D">Dragon</option><option value="T">Tiger</option><option value="X">Tie</option><option value="S">Suited Tie</option></select>
+<label>শুরুর ব্যালেন্স</label><input id="startBal" type="number" min="0" inputmode="decimal">
+<div class="row" style="margin-top:8px"><button class="btn" id="resetBal">Reset Balance</button></div>
+<div class="note">এটি শুধু নিজের হিসাব রাখার জন্য। লাভ-ক্ষতি সিগন্যালের নির্ভরযোগ্যতার প্রমাণ নয়।</div>
+</section>
+
+<section class="card"><details open><summary>ট্রেন্ড অ্যানালাইসিস</summary><div id="trend"></div></details></section>
+<section class="card"><details><summary>Road Chart (৫টি)</summary><div id="roads"></div></details></section>
+<section class="card"><details><summary>প্যাটার্ন ও স্ট্রিক বিশ্লেষণ</summary><div id="patterns"></div></details></section>
+
+<section class="card hide" id="bulkCard">
+<h2>প্রশিক্ষণ: পুরোনো রেজাল্ট একসাথে দিন</h2>
+<textarea id="bulk" rows="3" placeholder="যেমন: D T D D X T"></textarea>
+<div class="row" style="margin-top:8px"><button class="btn" id="bulkAdd">যোগ করে পরীক্ষা করুন</button></div>
+<div class="note">D = Dragon, T = Tiger, X = Tie। একটি একটি করে চালানো হয়, তাই প্রতিটি সিগন্যাল শুধু আগের ফলাফল দেখে তৈরি হয়।</div>
+</section>
+
+<section class="card">
+<h2>ডাটা ও সেটিংস</h2>
+<label>Tie এলে Dragon/Tiger সিগন্যাল গণনা হবে</label>
+<select id="tiePolicy"><option value="neutral">Neutral (হিসাবের বাইরে)</option><option value="wrong">ভুল হিসেবে</option><option value="correct">সঠিক হিসেবে</option></select>
+<div class="row" style="margin-top:8px">
+<button class="btn" id="restore">Restore</button><button class="btn" id="clear">Clear</button><button class="btn" id="csv">Export CSV</button><button class="btn" id="json">Export JSON</button><button class="btn" id="import">Import JSON</button><button class="btn" id="reset">Reset Data</button>
+</div>
+<input type="file" id="file" accept=".json,application/json" class="hide">
+<div class="note">ডাটা শুধু এই ব্রাউজারে (LocalStorage) স্বয়ংক্রিয়ভাবে সেভ হয়। Restore শেষ Undo / Clear / Import / Reset ফিরিয়ে আনে। Clear শুধু চালু ট্যাবের হিস্টোরি মোছে; Reset Data সব মোছে।</div>
+</section>
+<p class="note">⚠️ প্রতিটি রাউন্ডের ফলাফল মূলত এলোমেলো। অতীতের প্যাটার্ন ভবিষ্যৎ নিশ্চিত করে না, এবং ক্যাসিনোর সুবিধা (house edge) সবসময় থাকে। জুয়া আপনার দেশে বেআইনি হতে পারে।</p>
+</main>
+
+<script>
+/*ENGINE-START*/
+const NAME={D:'Dragon',T:'Tiger',X:'Tie'}, MIN_SAMPLE=8, MIN_SHARE=0.6;
+const opp=s=>s==='D'?'T':'D';
+const side=rounds=>rounds.map(r=>r.r).filter(x=>x!=='X');
+
+/* Ties never break a run. Each run remembers the raw index of every element. */
+function getRuns(rounds){
+  const runs=[];
+  rounds.forEach((x,i)=>{
+    if(x.r==='X')return;
+    const last=runs[runs.length-1];
+    if(last&&last.s===x.r)last.idx.push(i); else runs.push({s:x.r,idx:[i]});
+  });
+  runs.forEach(r=>r.len=r.idx.length);
+  return runs;
+}
+/* What happened after a run of side s reached length L. Counted once per run.
+   The last (still open) run only counts if it already continued past L. */
+function reached(rounds,runs,s,L){
+  const o={total:0,same:0,opp:0,tie:0,exact:0};
+  runs.forEach((r,k)=>{
+    const done=k<runs.length-1;
+    if(r.s!==s||r.len<L)return;
+    if(done&&r.len===L)o.exact++;
+    const after=rounds[r.idx[L-1]+1];
+    if(after&&after.r==='X')o.tie++;
+    if(r.len>L){o.same++;o.total++;} else if(done){o.opp++;o.total++;}
+  });
+  return o;
+}
+function altTail(seq){
+  let n=seq.length?1:0;
+  while(n<seq.length&&seq[seq.length-1-n]!==seq[seq.length-n])n++;
+  return n;
+}
+function computeSignal(rounds){
+  const runs=getRuns(rounds), seq=side(rounds);
+  const out={pred:null,pattern:'ডাটা নেই',n:0,same:0,opp:0,tie:0,text:'এখনো কোনো Dragon/Tiger ফলাফল নেই।'};
+  if(!seq.length)return out;
+  const cur=runs[runs.length-1], s=cur.s, alt=altTail(seq);
+  let same=0,rev=0,tie=0,pattern;
+  const countAt=i=>{ /* i = index in seq of the last element of a historical match */
+    const map=nonTie[i]; const after=rounds[map+1];
+    if(after&&after.r==='X')tie++;
+    if(seq[i+1]===s)same++; else rev++;
+  };
+  const nonTie=[]; rounds.forEach((x,i)=>{if(x.r!=='X')nonTie.push(i)});
+  if(alt>=4){
+    const k=Math.min(alt,5);
+    pattern='Alternating '+seq.slice(-k).join('-');
+    /* one match per alternating stretch */
+    let len=0,used=false;
+    for(let i=0;i<seq.length-1;i++){
+      if(i&&seq[i]!==seq[i-1])len++; else {len=1;used=false;}
+      if(!used&&len>=k&&seq[i]===s){countAt(i);used=true;}
+    }
+  }else if(cur.len>=2){
+    const L=Math.min(cur.len,7);
+    pattern=NAME[s]+' '+['','Single','Double','Triple','Four Streak','Five Streak','Six Streak','Seven+ Streak'][L];
+    const o=reached(rounds,runs,s,L); same=o.same;rev=o.opp;tie=o.tie;
+  }else{
+    const prev=runs[runs.length-2];
+    if(prev&&prev.len>=2){
+      pattern='Repeat '+prev.s.repeat(prev.len)+'-'+s;
+      for(let k=1;k<runs.length-1;k++){
+        if(runs[k].s!==s||runs[k-1].len!==prev.len)continue;
+        const after=rounds[runs[k].idx[0]+1]; if(after&&after.r==='X')tie++;
+        if(runs[k].len>1)same++; else rev++;
+      }
+    }else{
+      pattern=NAME[s]+' Single';
+      const o=reached(rounds,runs,s,1); same=o.same;rev=o.opp;tie=o.tie;
+    }
+  }
+  const n=same+rev;
+  Object.assign(out,{pattern,n,same,opp:rev,tie});
+  if(n<MIN_SAMPLE){out.text='নমুনা কম ('+n+'টি, দরকার কমপক্ষে '+MIN_SAMPLE+'টি)।';return out;}
+  const best=Math.max(same,rev)/n;
+  if(best<MIN_SHARE){out.text='NO CLEAR SIGNAL: দুই দিকের হার কাছাকাছি (সর্বোচ্চ '+Math.round(best*100)+'%, দরকার '+MIN_SHARE*100+'%)।';return out;}
+  out.pred=same>rev?s:opp(s);
+  /* 95% Wilson lower bound: is the lean distinguishable from a coin flip? */
+  const z=1.96,low=(best+z*z/(2*n)-z*Math.sqrt(best*(1-best)/n+z*z/(4*n*n)))/(1+z*z/n);
+  out.text=(same>rev?'একই ফলাফল চলার':'বিপরীত ফলাফলের')+' ঐতিহাসিক প্রবণতা বেশি ('+Math.round(best*100)+'%)। '+
+    (low>0.5?'তবু এটি পরের রাউন্ডের নিশ্চয়তা নয়।':'তবে এই নমুনায় পার্থক্যটি নিছক কাকতালীয় হতে পারে।');
+  return out;
+}
+/* A signal is stored on the round it predicted, so one round can never have two. */
+function addRound(list,r,extra){
+  const s=computeSignal(list);
+  const round=Object.assign({r,t:Date.now()},extra);
+  if(s.pred)round.sig={pred:s.pred,pattern:s.pattern,n:s.n,same:s.same,opp:s.opp,tie:s.tie};
+  list.push(round);
+}
+function status(pred,actual,policy){
+  if(actual==='X')return policy==='wrong'?'w':policy==='correct'?'c':'n';
+  return pred===actual?'c':'w';
+}
+function accuracy(rounds,policy){
+  const list=[];
+  rounds.forEach((x,i)=>{if(x.sig)list.push({n:i+1,t:x.t,pred:x.sig.pred,actual:x.r,pattern:x.sig.pattern,st:status(x.sig.pred,x.r,policy)})});
+  const count=(a,k)=>a.filter(x=>x.st===k).length;
+  const rate=a=>{const c=count(a,'c'),w=count(a,'w');return c+w?c/(c+w)*100:null};
+  let cw=0,cc=0,mw=0,mc=0;
+  for(const x of list){ /* neutral results neither extend nor break a streak */
+    if(x.st==='c'){cc++;cw=0} else if(x.st==='w'){cw++;cc=0}
+    mc=Math.max(mc,cc);mw=Math.max(mw,cw);
+  }
+  return {list,total:list.length,correct:count(list,'c'),wrong:count(list,'w'),neutral:count(list,'n'),
+    rate:rate(list),dRate:rate(list.filter(x=>x.pred==='D')),tRate:rate(list.filter(x=>x.pred==='T')),
+    last20:rate(list.slice(-20)),curWrong:cw,curRight:cc,maxWrong:mw,maxRight:mc};
+}
+const TRENDS=['Dragon Dominant','Tiger Dominant','Alternating Trend','Double Trend','Triple Trend','Long Streak Trend','Short Streak Trend','Mixed Trend','Reversal Trend','No Clear Trend'];
+function trendScores(seq){
+  const w=seq.slice(-10), sc=TRENDS.map(()=>0);
+  if(w.length<6){sc[9]=100;return sc;}
+  const runs=[]; w.forEach(x=>{const l=runs[runs.length-1];if(l&&l.s===x)l.len++;else runs.push({s:x,len:1})});
+  const clamp=v=>Math.round(Math.max(0,Math.min(100,v)));
+  const d=w.filter(x=>x==='D').length/w.length;
+  const frac=f=>runs.filter(f).reduce((a,r)=>a+r.len,0)/w.length;
+  const last=runs[runs.length-1], prev=runs[runs.length-2];
+  sc[0]=clamp((d-.5)*250); sc[1]=clamp((.5-d)*250);
+  sc[2]=clamp(((runs.length-1)/(w.length-1)-.5)*200);
+  sc[3]=clamp(frac(r=>r.len===2)*100);
+  sc[4]=clamp(frac(r=>r.len===3)*100);
+  sc[5]=clamp(frac(r=>r.len>=4)*100+(last.len>=4?30:0));
+  sc[6]=clamp(frac(r=>r.len<=2)*60);
+  sc[7]=clamp((new Set(runs.map(r=>r.len)).size-1)*25);
+  sc[8]=last.len<=2&&prev&&prev.len>=3?clamp(40+prev.len*10):0;
+  sc[9]=clamp(100-Math.max(...sc.slice(0,9))*1.5);
+  return sc;
+}
+const trendOf=seq=>{const s=trendScores(seq),m=Math.max(...s.slice(0,9));return m>=50?s.indexOf(m):9};
+function trendReport(rounds){
+  const seq=side(rounds), now=trendOf(seq), labels=seq.map((_,i)=>trendOf(seq.slice(Math.max(0,i-9),i+1)));
+  let dur=0; while(dur<labels.length&&labels[labels.length-1-dur]===now)dur++;
+  let d=0,t=0;
+  for(let i=5;i<seq.length-1;i++)if(labels[i]===now){seq[i+1]==='D'?d++:t++;}
+  return {scores:trendScores(seq),now,dur,d,t,last:seq.slice(-10)};
+}
+/* Road logic */
+function bigColumns(rounds){
+  const cols=[];let lead=0;
+  rounds.forEach((x,i)=>{
+    if(x.r==='X'){const c=cols[cols.length-1];if(c)c[c.length-1].ties++;else lead++;return;}
+    const cell={s:x.r,ties:0,i};
+    const c=cols[cols.length-1];
+    if(c&&c[0].s===x.r)c.push(cell);else cols.push([cell]);
+  });
+  if(lead){if(cols.length)cols[0][0].ties+=lead;else cols.push([{s:'X',ties:lead,i:0}]);}
+  return cols;
+}
+function layout(cols){ /* 6 rows with "dragon tail" */
+  const used=new Set(),cells=[];let start=0;
+  cols.forEach(col=>{
+    while(used.has(start+',0'))start++;
+    let x=start,y=0,tail=false;
+    col.forEach((c,j)=>{
+      if(j){ if(!tail&&y<5&&!used.has(x+','+(y+1)))y++; else {tail=true;x++;} }
+      used.add(x+','+y);cells.push(Object.assign({x,y},c));
+    });
+    start++;
+  });
+  return cells;
+}
+function derived(cols,k){
+  const len=cols.map(c=>c.length),out=[];
+  for(let c=k;c<len.length;c++)for(let r=0;r<len[c];r++){
+    let red;
+    if(r===0){if(c===k)continue;red=len[c-1]===len[c-1-k];}
+    else red=(len[c-k]>r)===(len[c-k]>r-1);
+    const v=red?'R':'B',last=out[out.length-1];
+    if(last&&last[0].s===v)last.push({s:v,ties:0});else out.push([{s:v,ties:0}]);
+  }
+  return out;
+}
+const CYCLES=['DDT','TTD','DDTT','TTDD','DTTD','TDDT'];
+function cycleStats(seq){
+  const str=seq.join('');
+  return CYCLES.map(p=>{
+    let count=0,d=0,t=0,i=0;
+    while((i=str.indexOf(p,i))>=0){count++;const nx=str[i+p.length];if(nx==='D')d++;if(nx==='T')t++;i+=p.length;}
+    return {p,count,d,t};
+  });
+}
+/*ENGINE-END*/
+
+const KEY='aiwinner-dt-v1', $=id=>document.getElementById(id);
+const blank=()=>({rounds:[],balStart:0,balFrom:0,stake:0});
+const fresh=()=>({mode:'live',live:blank(),train:blank(),tiePolicy:'neutral',backups:[]});
+
+/* Rebuild data field by field so a damaged or edited file cannot inject anything. */
+function clean(o){
+  const num=v=>Number.isFinite(+v)&&+v>=0?+v:0;
+  const mode=m=>{
+    if(!m||!Array.isArray(m.rounds))throw new Error('bad data');
+    return {balStart:num(m.balStart),balFrom:num(m.balFrom),stake:num(m.stake),rounds:m.rounds.map(x=>{
+      if(!['D','T','X'].includes(x.r))throw new Error('bad result');
+      const r={r:x.r,t:num(x.t)};
+      if(x.suited&&x.r==='X')r.suited=true;
+      if(x.sig&&['D','T'].includes(x.sig.pred))r.sig={pred:x.sig.pred,pattern:String(x.sig.pattern).replace(/[<>&"']/g,'').slice(0,60),n:num(x.sig.n),same:num(x.sig.same),opp:num(x.sig.opp),tie:num(x.sig.tie)};
+      if(x.bet&&['D','T','X','S'].includes(x.bet.on))r.bet={on:x.bet.on,amt:num(x.bet.amt)};
+      return r;
+    })};
+  };
+  return {mode:o.mode==='train'?'train':'live',live:mode(o.live),train:mode(o.train),
+    tiePolicy:['neutral','wrong','correct'].includes(o.tiePolicy)?o.tiePolicy:'neutral',backups:Array.isArray(o.backups)?o.backups.slice(-5):[]};
+}
+let state=fresh();
+function load(){
+  let raw=null;
+  try{raw=localStorage.getItem(KEY);if(raw)state=clean(JSON.parse(raw));}
+  catch(e){try{if(raw)localStorage.setItem(KEY+'-damaged',raw)}catch(_){}alert('সেভ করা ডাটা পড়া যায়নি।');}
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));}
+  catch(e){
+    state.backups=[];
+    try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_){alert('স্টোরেজ পূর্ণ: ডাটা সেভ হয়নি। Export করুন।');}
+  }
+}
+const M=()=>state[state.mode];
+function backup(){
+  state.backups.push(JSON.stringify({live:state.live,train:state.train,tiePolicy:state.tiePolicy}));
+  state.backups=state.backups.slice(-5);
+}
+
+function payout(b,x){
+  if(b.on==='S')return x.suited?b.amt*50:-b.amt;
+  if(b.on==='X')return x.r==='X'?b.amt*11:-b.amt;
+  if(x.r==='X')return -b.amt/2;
+  return x.r===b.on?b.amt:-b.amt;
+}
+let lastTap=0;
+function input(r,suited){
+  const now=Date.now(); if(now-lastTap<250)return; lastTap=now; /* accidental double tap */
+  const m=M(),extra={};
+  if(suited)extra.suited=true;
+  const on=$('betOn').value;
+  if(on&&m.stake>0)extra.bet={on,amt:m.stake};
+  addRound(m.rounds,r,extra);
+  $('betOn').value='';
+  save();render();
+}
+
+/* Drawing */
+const COL={D:'#e5343f',T:'#e2a900',X:'#17a34a',R:'#e5343f',B:'#2f7cf6'};
+function grid(cells,size,draw,minCols){
+  const cols=Math.max(minCols,...cells.map(c=>c.x+2));
+  let s='<svg width="'+cols*size+'" height="'+6*size+'">';
+  for(let x=0;x<cols;x++)for(let y=0;y<6;y++)s+='<circle cx="'+(x+.5)*size+'" cy="'+(y+.5)*size+'" r="'+size/14+'" fill="#444"/>';
+  cells.forEach(c=>s+=draw(c,(c.x+.5)*size,(c.y+.5)*size,size));
+  return s+'</svg>';
+}
+const txt=(x,y,t,size,fill)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="800" fill="'+fill+'">'+t+'</text>';
+function ring(c,x,y,z){
+  const col=COL[c.s];
+  let s='<circle cx="'+x+'" cy="'+y+'" r="'+z*.4+'" fill="#1a1a1d" stroke="'+col+'" stroke-width="'+z*.1+'"/>';
+  if(c.s!=='X')s+=txt(x,y,c.s,z*.36,col);
+  if(c.ties){
+    s+='<line x1="'+(x-z*.38)+'" y1="'+(y+z*.38)+'" x2="'+(x+z*.38)+'" y2="'+(y-z*.38)+'" stroke="#17a34a" stroke-width="'+z*.1+'"/>';
+    s+='<circle cx="'+(x+z*.28)+'" cy="'+(y+z*.28)+'" r="'+z*.22+'" fill="#17a34a"/>'+txt(x+z*.28,y+z*.28,c.ties>1?'T'+c.ties:'T',z*.26,'#fff');
+  }
+  return s;
+}
+function bigRoad(rounds,size,minCols,marks){
+  return grid(layout(bigColumns(rounds)),size,(c,x,y,z)=>{
+    let s=ring(c,x,y,z);
+    const sig=marks&&rounds[c.i].sig;
+    if(sig&&c.s!=='X'){
+      const ok=status(sig.pred,c.s,state.tiePolicy)==='c';
+      s+='<circle cx="'+(x+z*.28)+'" cy="'+(y-z*.28)+'" r="'+z*.2+'" fill="#fff"/>'+txt(x+z*.28,y-z*.28,ok?'✓':'✗',z*.3,ok?'#15803d':'#b91c1c');
+    }
+    return s;
+  },minCols);
+}
+function beadRoad(rounds){
+  return grid(rounds.map((r,i)=>({s:r.r,x:Math.floor(i/6),y:i%6})),26,ring,13);
+}
+function smallRoad(rounds,k){
+  const cells=layout(derived(bigColumns(rounds),k));
+  return grid(cells,17,(c,x,y,z)=>{
+    const col=COL[c.s];
+    if(k===1)return '<circle cx="'+x+'" cy="'+y+'" r="'+z*.36+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>';
+    if(k===2)return '<circle cx="'+x+'" cy="'+y+'" r="'+z*.38+'" fill="'+col+'"/>';
+    return '<line x1="'+(x-z*.32)+'" y1="'+(y+z*.32)+'" x2="'+(x+z*.32)+'" y2="'+(y-z*.32)+'" stroke="'+col+'" stroke-width="3"/>';
+  },20);
+}
+
+const stat=(k,v)=>'<div class="stat"><small>'+k+'</small><b>'+v+'</b></div>';
+const pc=v=>v===null?'—':v.toFixed(2)+'%';
+const tbl=(head,rows)=>'<div class="scroll"><table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const mark={c:'✓',w:'✗',n:'–'}, label={c:'✓ সঠিক',w:'✗ ভুল',n:'Neutral'};
+const dot=x=>'<button class="dot '+x.st+'" data-n="'+x.n+'">'+mark[x.st]+'</button>';
+const time=t=>t?new Date(t).toLocaleString('bn-BD'):'—';
+
+function render(){
+  const m=M(),R=m.rounds,n=R.length;
+  const c={D:0,T:0,X:0};R.forEach(x=>c[x.r]++);
+  const dt=c.D+c.T,dp=dt?Math.round(c.D/dt*100):0,tp=dt?100-dp:0;
+  $('tabTrain').className=state.mode==='train'?'on':'';
+  $('tabLive').className=state.mode==='live'?'on':'';
+  $('bulkCard').classList.toggle('hide',state.mode!=='train');
+  $('histTitle').textContent=(state.mode==='train'?'প্রশিক্ষণ':'রেজাল্ট')+' হিস্টোরি · মোট রাউন্ড #'+n;
+  $('pills').innerHTML=['D','T','X'].map(k=>'<div class="pill b'+({D:'d',T:'t',X:'g'})[k]+'"><span>'+NAME[k].toUpperCase()+'</span>'+c[k]+'</div>').join('');
+  $('pct').innerHTML='<div class="bd" style="width:'+(dt?dp:50)+'%">DRAGON '+dp+'%</div><div class="bt" style="width:'+(dt?tp:50)+'%">TIGER '+tp+'%</div>';
+  $('mainRoad').innerHTML=bigRoad(R,27,14,true);
+  $('mainRoad').scrollLeft=1e6;
+  $('seq').textContent=n?'শেষ ফলাফল: '+R.slice(-12).map((x,i,a)=>'#'+(n-a.length+i+1)+' '+(x.r==='X'?'Tie':x.r)).join(' → '):'';
+  $('undo').disabled=$('back').disabled=!n;
+  $('restore').disabled=!state.backups.length;
+
+  const s=computeSignal(R);
+  $('reason').innerHTML='<h2>সিগন্যালের কারণ · রাউন্ড #'+(n+1)+'</h2>'+
+    '<div class="sig '+(s.pred==='D'?'bd':s.pred==='T'?'bt':'')+'">'+(s.pred==='D'?'🔴 DRAGON':s.pred==='T'?'🟡 TIGER':'⚪ NO SIGNAL')+'</div>'+
+    'বর্তমান প্যাটার্ন: <b>'+s.pattern+'</b><br>ঐতিহাসিক মিল: <b>'+s.n+'</b> (Tie বাদে)<br>একই ফলাফল: <b>'+s.same+'</b> বার · বিপরীত: <b>'+s.opp+'</b> বার<br>ঠিক পরেই Tie: <b>'+s.tie+'</b> বার<br>'+s.text;
+
+  const a=accuracy(R,state.tiePolicy);
+  $('riverHead').innerHTML='সঠিক <b>'+pc(a.rate)+'</b> ('+a.correct+' ✓ · '+a.wrong+' ✗ · '+a.neutral+' Neutral)';
+  $('river').innerHTML=a.list.slice(-200).map(dot).join('');
+  $('river').scrollTop=1e6;
+  $('sigInfo').textContent='';
+  $('acc').innerHTML=[['মোট সিগন্যাল',a.total],['মোট সঠিক',a.correct],['মোট ভুল',a.wrong],['মোট Neutral',a.neutral],['সঠিকতার হার',pc(a.rate)],['ভুলের হার',pc(a.rate===null?null:100-a.rate)],['Dragon সিগন্যাল সঠিকতা',pc(a.dRate)],['Tiger সিগন্যাল সঠিকতা',pc(a.tRate)],['Current Wrong Streak',a.curWrong],['Maximum Wrong Streak',a.maxWrong],['Current Correct Streak',a.curRight],['Maximum Correct Streak',a.maxRight],['শেষ ২০টির Accuracy',pc(a.last20)],['তুলনা: কয়েন টস','≈50%']].map(x=>stat(...x)).join('');
+  $('last10').innerHTML=a.list.slice(-10).map(dot).join('')||'<span class="note">এখনো কোনো সিগন্যাল যাচাই হয়নি।</span>';
+  $('sigTable').innerHTML='<tr><th>রাউন্ড</th><th>সিগন্যাল</th><th>আসল</th><th>অবস্থা</th><th>সময়</th></tr>'+a.list.slice(-50).reverse().map(x=>'<tr><td>#'+x.n+'</td><td>'+NAME[x.pred]+'</td><td>'+NAME[x.actual]+'</td><td>'+label[x.st]+'</td><td>'+time(x.t)+'</td></tr>').join('');
+
+  let pl=0,win=0,loss=0;
+  R.slice(m.balFrom).forEach(x=>{if(x.bet){const p=payout(x.bet,x);pl+=p;p>0?win++:loss++;}});
+  $('bal').innerHTML=[['Current Balance',(m.balStart+pl).toFixed(2)],['Total Profit/Loss',pl.toFixed(2)],['Win Count',win],['Loss Count',loss]].map(x=>stat(...x)).join('');
+  $('stake').value=m.stake||'';$('startBal').value=m.balStart||'';
+  $('tiePolicy').value=state.tiePolicy;
+
+  const tr=trendReport(R),runs=getRuns(R),cur=runs[runs.length-1];
+  const big=runs.filter(r=>r.len>1),freq={};big.forEach(r=>freq[r.len]=(freq[r.len]||0)+1);
+  const top=Object.keys(freq).sort((x,y)=>freq[y]-freq[x])[0];
+  $('trend').innerHTML='<p>বর্তমান ধারা: <b>'+TRENDS[tr.now]+'</b></p><div class="note">শেষ ১০টি (Tie বাদে): '+(tr.last.join('-')||'—')+
+    '<br>বেশি এসেছে: '+(c.D===c.T?'সমান':c.D>c.T?'Dragon':'Tiger')+
+    '<br>সবচেয়ে বেশি দেখা স্ট্রিক: '+(top?top+'টির স্ট্রিক ('+freq[top]+' বার)':'—')+
+    '<br>চলমান রান: '+(cur?NAME[cur.s]+' × '+cur.len:'—')+
+    '<br>এই ধারা চলছে: '+(n?tr.dur:0)+' রাউন্ড (Tie বাদে)'+
+    '<br>অতীতে একই ধারার মিল: '+(tr.d+tr.t)+'টি; তার পরে Dragon '+tr.d+', Tiger '+tr.t+' (মিলগুলো একে অপরের উপর পড়তে পারে)</div><h3>প্রতিটি ধারার স্কোর (০–১০০)</h3>'+
+    TRENDS.map((t,i)=>'<div class="note">'+t+': '+tr.scores[i]+'<div class="bar"><i style="width:'+tr.scores[i]+'%"></i></div></div>').join('');
+
+  $('roads').innerHTML=[['1. Bead Road',beadRoad(R)],['2. Big Road',bigRoad(R,22,16,false)],['3. Big Eye Boy',smallRoad(R,1)],['4. Small Road',smallRoad(R,2)],['5. Cockroach Road',smallRoad(R,3)]].map(x=>'<h3>'+x[0]+'</h3><div class="board">'+x[1]+'</div>').join('')+
+    '<div class="note">শেষ তিনটি চার্টে লাল = ধারায় নিয়মিত ভাব, নীল = অনিয়মিত ভাব। এখানে লাল/নীল মানে Dragon/Tiger নয়।</div>';
+
+  let p='';
+  ['D','T'].forEach(sd=>{
+    const rows=[1,2,3,4,5,6,7].map(L=>({L,o:reached(R,runs,sd,L)}));
+    const nm=L=>['','Single','Double','Triple','Four','Five','Six','Seven+'][L];
+    p+='<h3>'+NAME[sd]+' স্ট্রিক ও রিভার্সাল</h3>'+tbl(['স্ট্রিক','Exact Run','Prefix (কমপক্ষে)','পরে একই','পরে বিপরীত','পরেই Tie','প্রবণতা'],
+      rows.map(({L,o})=>{
+        /* Seven+ exact = every completed run of 7 or more */
+        const ex=L===7?runs.slice(0,-1).filter(r=>r.s===sd&&r.len>=7).length:o.exact;
+        return [nm(L),ex,o.total,o.same,o.opp,o.tie,o.total<MIN_SAMPLE?'নমুনা কম':o.same/o.total>=MIN_SHARE?'চলার দিকে':o.opp/o.total>=MIN_SHARE?'বিপরীতে':'স্পষ্ট নয়'];
+      }));
+  });
+  const done=runs.slice(0,-1);
+  p+='<h3>Run Length Distribution (শেষ হওয়া রান)</h3>'+tbl(['স্ট্রিক','Dragon','Tiger'],[[2,'Double'],[3,'Triple'],[4,'Four'],[5,'Five'],[6,'Six+']].map(([L,t])=>[t].concat(['D','T'].map(sd=>done.filter(r=>r.s===sd&&(L===6?r.len>=6:r.len===L)).length))));
+  p+='<div class="note">শেষ হওয়া Exact Run-এর পরে সবসময় বিপরীত ফলই আসে, তাই পূর্বাভাসে "Prefix" হিসাব ব্যবহার হয়।</div>';
+  p+='<h3>Cycle Pattern (ওভারল্যাপ ছাড়া গণনা)</h3>'+tbl(['প্যাটার্ন','বার','পরে D','পরে T'],cycleStats(side(R)).map(x=>[x.p.split('').join('-'),x.count,x.d,x.t]));
+  p+='<h3>Alternating Pattern (ওভারল্যাপ ছাড়া)</h3>';
+  const str=side(R).join('');
+  p+=tbl(['প্যাটার্ন','বার','পরে D','পরে T'],['DTDT','TDTD','DTDTD','TDTDT'].map(q=>{
+    let k=0,i=0,d=0,t=0;while((i=str.indexOf(q,i))>=0){k++;const nx=str[i+q.length];if(nx==='D')d++;if(nx==='T')t++;i+=q.length;}
+    return [q.split('').join('-'),k,d,t];
+  }));
+  $('patterns').innerHTML=p;
+}
+
+function download(name,text,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+const undo=()=>{if(!M().rounds.length)return;backup();M().rounds.pop();M().balFrom=Math.min(M().balFrom,M().rounds.length);save();render();};
+$('inD').onclick=()=>input('D');
+$('inT').onclick=()=>input('T');
+$('inX').onclick=()=>input('X');
+$('inS').onclick=()=>input('X',true);
+$('undo').onclick=$('back').onclick=undo;
+$('tabTrain').onclick=()=>{state.mode='train';$('betOn').value='';save();render();};
+$('tabLive').onclick=()=>{state.mode='live';$('betOn').value='';save();render();};
+$('clear').onclick=()=>{if(confirm('এই ট্যাবের সব হিস্টোরি ও সিগন্যাল মুছবেন?')){backup();M().rounds=[];M().balFrom=0;save();render();}};
+$('reset').onclick=()=>{if(confirm('দুই ট্যাবের সব ডাটা, ব্যালেন্স ও সেটিংস রিসেট করবেন?')){backup();const b=state.backups;state=fresh();state.backups=b;save();render();}};
+$('restore').onclick=()=>{
+  if(!state.backups.length||!confirm('শেষ পরিবর্তনের আগের অবস্থায় ফিরবেন?'))return;
+  try{
+    const old=JSON.parse(state.backups.pop());
+    const next=clean(Object.assign({mode:state.mode},old));
+    next.backups=state.backups;state=next;save();render();
+  }catch(e){alert('Restore করা যায়নি।');}
+};
+$('stake').onchange=e=>{M().stake=Math.max(0,+e.target.value||0);save();render();};
+$('startBal').onchange=e=>{M().balStart=Math.max(0,+e.target.value||0);save();render();};
+$('resetBal').onclick=()=>{if(confirm('ব্যালেন্সের হিসাব নতুন করে শুরু করবেন?')){M().balFrom=M().rounds.length;save();render();}};
+$('tiePolicy').onchange=e=>{state.tiePolicy=e.target.value;save();render();};
+$('bulkAdd').onclick=()=>{
+  const t=$('bulk').value.toUpperCase().replace(/[\s,>→\-]/g,'');
+  if(!t)return;
+  if(/[^DTX]/.test(t)){alert('শুধু D, T, X লিখুন।');return;}
+  if(M().rounds.length+t.length>5000){alert('সর্বোচ্চ ৫০০০ রাউন্ড।');return;}
+  backup();for(const ch of t)addRound(state.train.rounds,ch,{});
+  $('bulk').value='';save();render();
+};
+$('river').onclick=$('last10').onclick=e=>{
+  const b=e.target.closest('[data-n]');if(!b)return;
+  const x=accuracy(M().rounds,state.tiePolicy).list.find(v=>v.n==b.dataset.n);
+  $('sigInfo').textContent='রাউন্ড #'+x.n+' · পূর্বাভাস '+NAME[x.pred]+' · আসল '+NAME[x.actual]+' · '+label[x.st]+' · '+x.pattern+' · '+time(x.t);
+};
+$('csv').onclick=()=>{
+  const lines=['mode,round,time,result,suited,signal,status,pattern'];
+  ['live','train'].forEach(md=>state[md].rounds.forEach((x,i)=>lines.push([md,i+1,x.t?new Date(x.t).toISOString():'',NAME[x.r],x.suited?'yes':'',x.sig?NAME[x.sig.pred]:'',x.sig?({c:'correct',w:'wrong',n:'neutral'})[status(x.sig.pred,x.r,state.tiePolicy)]:'',x.sig?'"'+x.sig.pattern+'"':''].join(','))));
+  download('ai-winner.csv','\ufeff'+lines.join('\n'),'text/csv');
+};
+$('json').onclick=()=>download('ai-winner-backup.json',JSON.stringify(Object.assign({},state,{backups:[]})),'application/json');
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const next=clean(JSON.parse(await f.text()));
+    if(!confirm('ইমপোর্ট করলে বর্তমান ডাটা বদলে যাবে। এগোবেন?'))return;
+    backup();next.backups=state.backups;state=next;save();render();
+  }catch(err){alert('ফাইলটি সঠিক JSON ব্যাকআপ নয়।');}
+};
+window.addEventListener('storage',e=>{if(e.key===KEY){load();render();}});
+load();render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
